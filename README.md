@@ -175,23 +175,6 @@ Los cambios en el codigo se reflejan inmediatamente tanto en backend como en fro
 
 ---
 
-## Entorno de produccion (Docker)
-
-Se incluye un flujo de construccion multi-stage para el backend, optimizado para entornos de produccion.
-
-- Archivo principal: `backend/Dockerfile.prod`
-- Estrategia:
-  1. **Builder stage**: instala dependencias y compila TypeScript a JavaScript (`/dist`).
-  2. **Runner stage**: genera una imagen ligera (por ejemplo Alpine) que contiene solo dependencias de produccion y el codigo compilado, sin el codigo fuente original ni herramientas de desarrollo.
-
-Ejemplo de comando:
-
-```bash
-docker compose -f docker-compose.prod.yml up --build
-```
-
----
-
 ## Resumen rapido para el equipo
 
 1. Clonar el repo.
